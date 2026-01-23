@@ -21,13 +21,14 @@ test('auth test', async () => {
 
 test.describe('auth test', async () => {
 
-    test.beforeEach(async ({ page }) => {
-        await page.goto('https://qa.bdpl.com.np/sign-in');
-        console.log(process.env.AdminUsername!);
-        console.log(process.env.AdminPassword!);
-    });
+    // test.beforeEach(async ({ page }) => {
+    //     await page.goto('https://qa.bdpl.com.np/sign-in');
+    //     console.log(process.env.AdminUsername!);
+    //     console.log(process.env.AdminPassword!);
+    // });
 
     test("Valid Login Test", async ({ page }) => {
+        await page.goto(process.env.LoginURL!);
         const loginPage = new LoginPage(page);
         await loginPage.Login(process.env.AdminUsername!, process.env.AdminPassword!);
         await loginPage.Submit();
