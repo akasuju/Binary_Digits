@@ -1,7 +1,7 @@
-import { test } from "@playwright/test";
+import { test, expect } from '../auth.fixture.ts';
 import { LoginPage } from "../Pages/LoginPage";
 import "dotenv/config";
-import { ProfileUpdate } from "../Pages/ProfileUpdate";
+import { ProfileUpdate } from '../Pages/ProfileUpdate';
 
 test("Profile Navigation Test", async ({ page }) => {
     await page.goto(process.env.LoginURL!);
@@ -20,3 +20,15 @@ test("Profile Navigation Test", async ({ page }) => {
     await profileUpdate.UpdateChanges();
     // Add assertions to verify successful navigation to profile page
 });
+test("Update Profile Test", async ({ page }) => {
+    await page.goto(process.env.ProfileURL!);
+    const profileUpdate = new ProfileUpdate(page);
+    await profileUpdate.FullNameUpdate("Sujan Chettri")
+    await profileUpdate.AgeUpdate("26")
+    await profileUpdate.UsernameUpdate("SujanChettri")
+    await profileUpdate.DistrictUpdate("Lalitpur")
+    await profileUpdate.OccupationUpdate("Developer")
+    await profileUpdate.GenderUpdateFemale()
+    await profileUpdate.UpdateChanges();
+
+})
