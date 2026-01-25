@@ -32,3 +32,15 @@ test("Update Profile Test", async ({ page }) => {
     await profileUpdate.UpdateChanges();
 
 })
+
+test("Update blank Profile Test", async ({ page }) => {
+    await page.goto(process.env.ProfileURL!);
+    const profileUpdate = new ProfileUpdate(page);
+    await profileUpdate.FullNameUpdate("")
+    await profileUpdate.AgeUpdate("")
+    await profileUpdate.UsernameUpdate("")
+    await profileUpdate.DistrictUpdate("")
+    await profileUpdate.OccupationUpdate("")
+    await profileUpdate.GenderUpdateMale()
+    await profileUpdate.UpdateChanges();
+});
